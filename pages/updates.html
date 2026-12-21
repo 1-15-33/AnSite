@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Аня · Обновления</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <style>
+        .updates-list { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
+        .update-item { background: #141a22; padding: 20px 24px; border-radius: 16px; border-left: 4px solid #d4c5a0; transition: 0.3s; }
+        .update-item:hover { background: #1a212b; transform: translateX(6px); }
+        .update-date { font-size: 13px; color: #6a7a90; margin-bottom: 6px; letter-spacing: 1px; }
+        .update-title { font-size: 18px; color: #e8e6e3; font-weight: 600; margin-bottom: 8px; }
+        .update-text { font-size: 15px; color: #b0b8c4; line-height: 1.7; }
+        .update-tag { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 20px; background: #e94560; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 1px; vertical-align: middle; }
+        .update-tag.new { background: #28a85c; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <div class="logo">Аня <span>·</span></div>
+            <nav>
+                <a href="../index.html">Главная</a>
+                <a href="about.html">Обо мне</a>
+                <a href="quotes.html">Цитаты</a>
+                <a href="memes.html">Мемы</a>
+                <a href="creativity.html">Творчество</a>
+                <a href="achievements.html">Достижения</a>
+                <a href="music.html">🎵 Музыка</a>
+                <a href="gallery.html">🎞 Галерея</a>
+                <a href="surprise.html">✦ Сюрприз</a>
+                <a href="updates.html">📰 Обновления</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">📰 Обновления сайта</h2>
+            <p style="color: #b0b8c4; margin-bottom: 8px;">Что нового появилось на сайте.</p>
+
+            <div class="updates-list">
+                <div class="update-item">
+                    <div class="update-date">21 декабря 2026</div>
+                    <div class="update-title">🎮 Игра «Небесный Проход» <span class="update-tag new">NEW</span></div>
+                    <div class="update-text">Добавлена мини-игра в разделе «Сюрприз»: собирай искры, проходи сквозь ленты и обручи, не бойся сомнений. Сохранение рекорда и достижений.</div>
+                </div>
+                <div class="update-item">
+                    <div class="update-date">20 декабря 2026</div>
+                    <div class="update-title">🎵 Музыка для Ани</div>
+                    <div class="update-text">В разделе «Музыка» появилась папка «Песни для Ани» — новые треки, сгенерированные специально для неё. И ещё отдельная папка с песнями Майкла Джексона (пока пустая, из-за авторских прав).</div>
+                </div>
+                <div class="update-item">
+                    <div class="update-date">19 декабря 2026</div>
+                    <div class="update-title">🎞 Анимированная галерея</div>
+                    <div class="update-text">Добавлена галерея с видео и анимированными фото. Можно открыть на весь экран.</div>
+                </div>
+                <div class="update-item">
+                    <div class="update-date">18 декабря 2026</div>
+                    <div class="update-title">📋 Политика и соглашение</div>
+                    <div class="update-text">Добавлены страницы «Политика конфиденциальности» и «Пользовательское соглашение». В соглашении есть пасхалка про зомби-апокалипсис (вдохновлено Amazon Lumberyard).</div>
+                </div>
+                <div class="update-item">
+                    <div class="update-date">17 декабря 2026</div>
+                    <div class="update-title">✨ PWA-приложение</div>
+                    <div class="update-text">Сайт теперь можно установить как приложение на телефон или планшет. Появились иконки, манифест и офлайн-режим.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Сделано с <span class="heart">❤</span> для <strong>Сосницкой Анны Андреевны</strong></p>
+            <p class="footer-year">проект · 2026</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
