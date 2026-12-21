@@ -681,3 +681,36 @@ body {
     .side-nav button { width: 36px; height: 36px; font-size: 16px; }
     .side-nav .side-line { height: 40px; }
 }
+@media (max-width: 768px) {
+    #welcomeScreen {
+        display: block !important;
+    }
+    #menuScreen {
+        display: none;
+    }
+    #contentArea {
+        display: none;
+    }
+    .glass-card {
+        max-height: calc(100vh - 110px);
+        padding: 24px 18px;
+    }
+    .stage {
+        height: calc(100vh - 70px);
+        padding: 12px;
+    }
+    .hero-emoji {
+        font-size: 56px;
+    }
+    .hero-title {
+        font-size: 26px;
+    }
+    .hero-sub {
+        font-size: 14px;
+        margin: 6px 0 16px;
+    }
+    .btn-primary {
+        padding: 12px 26px;
+        font-size: 15px;
+    }
+}
