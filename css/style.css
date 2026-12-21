@@ -1,4 +1,4 @@
-﻿* {
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -20,7 +20,6 @@ a {
     padding: 0 24px;
 }
 
-/* ШАПКА */
 header {
     padding: 28px 0 12px;
     border-bottom: 1px solid #1e232b;
@@ -60,7 +59,6 @@ nav a:hover {
     border-bottom-color: #d4c5a0;
 }
 
-/* ГЛАВНАЯ */
 .hero {
     padding: 60px 0 40px;
 }
@@ -134,7 +132,6 @@ nav a:hover {
     border-color: #d4c5a0;
 }
 
-/* 3D-КУБ */
 .hero-3d {
     flex: 1 1 360px;
     display: flex;
@@ -183,7 +180,6 @@ nav a:hover {
     100% { transform: rotateX(-20deg) rotateY(360deg); }
 }
 
-/* ЦИТАТЫ */
 .section {
     padding: 60px 0;
     border-top: 1px solid #1e232b;
@@ -225,7 +221,6 @@ nav a:hover {
     text-align: right;
 }
 
-/* ОБО МНЕ */
 .about-content {
     max-width: 700px;
 }
@@ -236,7 +231,6 @@ nav a:hover {
     line-height: 1.7;
 }
 
-/* КОНТАКТЫ */
 .contact-desc {
     color: #b0b8c4;
     margin-bottom: 24px;
@@ -265,7 +259,6 @@ nav a:hover {
 .contact-btn.tg:hover { border-color: #26a5e4; color: #26a5e4; }
 .contact-btn.ds:hover { border-color: #5865f2; color: #5865f2; }
 
-/* ФУТЕР */
 footer {
     text-align: center;
     padding: 40px 0 28px;
@@ -282,7 +275,6 @@ footer .heart {
     color: #3d4758;
 }
 
-/* ШЕСТЕРЁНКА ПОДДЕРЖКИ */
 .support-gear {
     position: fixed;
     bottom: 25px;
@@ -334,7 +326,6 @@ footer .heart {
     color: #f0ebe0;
 }
 
-/* АДАПТИВ */
 @media (max-width: 768px) {
     .hero-text h1 {
         font-size: 38px;
@@ -389,7 +380,7 @@ footer .heart {
         min-width: 150px;
     }
 }
-/* Плавная прокрутка для всего сайта */
+
 html {
     scroll-behavior: smooth;
 }
@@ -399,7 +390,8 @@ body {
 @keyframes pageFadeIn {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
-            }
+}
+
 .new-badge {
     display: inline-block;
     margin-left: 6px;
@@ -417,6 +409,7 @@ body {
     0%, 100% { transform: scale(1); opacity: 1; }
     50% { transform: scale(1.1); opacity: 0.8; }
 }
+
 @media (max-width: 768px) {
   header {
     padding: 14px 0 8px;
@@ -546,6 +539,7 @@ body {
     display: inline-block;
   }
 }
+
 @media (max-width: 768px) {
   .song-item audio {
     width: 100%;
@@ -564,6 +558,7 @@ body {
     text-align: left;
   }
 }
+
 @media (max-width: 768px) {
   .hero {
     padding: 24px 0 16px;
@@ -592,6 +587,7 @@ body {
     padding: 20px 0 14px;
   }
 }
+
 @media (max-width: 768px) {
   .hero {
     padding: 24px 0 16px;
@@ -626,6 +622,7 @@ body {
     padding: 20px 0 14px;
   }
 }
+
 .play-btn {
   display: inline-block;
   margin-left: 8px;
@@ -638,6 +635,7 @@ body {
   cursor: pointer;
 }
 .play-btn:active { transform: scale(0.95); }
+
 .side-nav {
     position: fixed;
     right: 10px;
@@ -681,16 +679,8 @@ body {
     .side-nav button { width: 36px; height: 36px; font-size: 16px; }
     .side-nav .side-line { height: 40px; }
 }
+
 @media (max-width: 768px) {
-    #welcomeScreen {
-        display: block !important;
-    }
-    #menuScreen {
-        display: none;
-    }
-    #contentArea {
-        display: none;
-    }
     .glass-card {
         max-height: calc(100vh - 110px);
         padding: 24px 18px;
