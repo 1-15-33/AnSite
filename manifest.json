@@ -1,10 +1,10 @@
 {
-  "id": "/11533/",
+  "id": "/AnSite/",
   "name": "Аня · Персональный сайт",
   "short_name": "Аня",
   "description": "Цитаты, вдохновение и мемы",
-  "start_url": "/11533/index.html",
-  "scope": "/11533/",
+  "start_url": "/AnSite/index.html",
+  "scope": "/AnSite/",
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "orientation": "any",
@@ -22,21 +22,21 @@
     "preferred_width": 400
   },
   "note_taking": {
-    "new_note_url": "/11533/pages/quotes.html"
+    "new_note_url": "/AnSite/pages/quotes.html"
   },
   "protocol_handlers": [
     {
       "protocol": "mailto",
-      "url": "/11533/pages/about.html?to=%s"
+      "url": "/AnSite/pages/about.html?to=%s"
     },
     {
       "protocol": "web+anya",
-      "url": "/11533/index.html?cmd=%s"
+      "url": "/AnSite/index.html?cmd=%s"
     }
   ],
   "file_handlers": [
     {
-      "action": "/11533/index.html",
+      "action": "/AnSite/index.html",
       "accept": {
         "text/plain": [".txt"],
         "image/png": [".png"],
@@ -45,7 +45,7 @@
     }
   ],
   "share_target": {
-    "action": "/11533/index.html",
+    "action": "/AnSite/index.html",
     "method": "GET",
     "enctype": "application/x-www-form-urlencoded",
     "params": {
@@ -58,26 +58,26 @@
     {
       "name": "Главная",
       "short_name": "Главная",
-      "url": "/11533/index.html",
-      "icons": [{ "src": "/11533/images/icons-192.png", "sizes": "192x192", "type": "image/png" }]
+      "url": "/AnSite/index.html",
+      "icons": [{ "src": "/AnSite/images/icons-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Игра",
       "short_name": "Игра",
-      "url": "/11533/pages/surprise-games.html",
-      "icons": [{ "src": "/11533/images/icons-192.png", "sizes": "192x192", "type": "image/png" }]
+      "url": "/AnSite/pages/surprise-games.html",
+      "icons": [{ "src": "/AnSite/images/icons-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Сюрприз",
       "short_name": "Сюрприз",
-      "url": "/11533/pages/surprise.html",
-      "icons": [{ "src": "/11533/images/icons-192.png", "sizes": "192x192", "type": "image/png" }]
+      "url": "/AnSite/pages/surprise.html",
+      "icons": [{ "src": "/AnSite/images/icons-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Цитаты",
       "short_name": "Цитаты",
-      "url": "/11533/pages/quotes.html",
-      "icons": [{ "src": "/11533/images/icons-192.png", "sizes": "192x192", "type": "image/png" }]
+      "url": "/AnSite/pages/quotes.html",
+      "icons": [{ "src": "/AnSite/images/icons-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ],
   "widgets": [
@@ -85,23 +85,23 @@
       "name": "Цитата дня",
       "short_name": "Цитата",
       "description": "Случайная цитата Ани",
-      "ms_ac_template": "/11533/widgets/quote.json",
-      "data": "/11533/widgets/quote-data.json",
+      "ms_ac_template": "/AnSite/widgets/quote.json",
+      "data": "/AnSite/widgets/quote-data.json",
       "type": "application/json",
       "screenshots": [],
-      "icons": [{ "src": "/11533/images/icons-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "/AnSite/images/icons-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ],
   "screenshots": [
     {
-      "src": "/11533/images/screen-wide.png",
+      "src": "/AnSite/images/screen-wide.png",
       "sizes": "1279x564",
       "type": "image/png",
       "form_factor": "wide",
       "label": "Главная страница"
     },
     {
-      "src": "/11533/images/screen-narrow.png",
+      "src": "/AnSite/images/screen-narrow.png",
       "sizes": "720x1280",
       "type": "image/png",
       "form_factor": "narrow",
@@ -109,9 +109,9 @@
     }
   ],
   "icons": [
-    { "src": "/11533/images/icons-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/11533/images/icons-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/11533/images/icons-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "/11533/images/icons-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/AnSite/images/icons-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/AnSite/images/icons-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/AnSite/images/icons-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/AnSite/images/icons-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
