@@ -185,16 +185,42 @@
         renderFolders();
     </script>
     <script>
+        let currentAudio = null;
+        let currentBtn = null;
+
         document.addEventListener('click', function(e) {
             if (!e.target.classList.contains('play-btn')) return;
             const btn = e.target;
             const src = btn.dataset.src;
             if (!src) return;
-            document.querySelectorAll('audio').forEach(a => a.pause());
-            let audio = new Audio(src);
-            audio.play();
+
+            if (currentBtn === btn && currentAudio) {
+                if (currentAudio.paused) {
+                    currentAudio.play();
+                    btn.textContent = '⏸';
+                } else {
+                    currentAudio.pause();
+                    btn.textContent = '▶';
+                }
+                return;
+            }
+
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+            }
+            if (currentBtn) currentBtn.textContent = '▶';
+
+            currentAudio = new Audio(src);
+            currentBtn = btn;
             btn.textContent = '⏸';
-            audio.addEventListener('ended', () => { btn.textContent = '▶'; });
+
+            currentAudio.play();
+            currentAudio.addEventListener('ended', function() {
+                btn.textContent = '▶';
+                currentAudio = null;
+                currentBtn = null;
+            });
         });
     </script>
 </body>
