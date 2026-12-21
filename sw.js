@@ -1,18 +1,18 @@
 const CACHE_NAME = 'anya-site-v5';
 const urlsToCache = [
-  '/11533/',
-  '/11533/index.html',
-  '/11533/css/style.css',
-  '/11533/js/main.js',
-  '/11533/manifest.json',
-  '/11533/pages/about.html',
-  '/11533/pages/quotes.html',
-  '/11533/pages/memes.html',
-  '/11533/pages/creativity.html',
-  '/11533/pages/achievements.html',
-  '/11533/pages/music.html',
-  '/11533/pages/surprise.html',
-  '/11533/pages/surprise-games.html'
+  '/AnSite/',
+  '/AnSite/index.html',
+  '/AnSite/css/style.css',
+  '/AnSite/js/main.js',
+  '/AnSite/manifest.json',
+  '/AnSite/pages/about.html',
+  '/AnSite/pages/quotes.html',
+  '/AnSite/pages/memes.html',
+  '/AnSite/pages/creativity.html',
+  '/AnSite/pages/achievements.html',
+  '/AnSite/pages/music.html',
+  '/AnSite/pages/surprise.html',
+  '/AnSite/pages/surprise-games.html'
 ];
 
 self.addEventListener('install', event => {
@@ -54,13 +54,13 @@ self.addEventListener('push', event => {
   event.waitUntil(
     self.registration.showNotification(data.title, {
       body: data.body,
-      icon: '/11533/images/icons-192.png',
-      badge: '/11533/images/icons-192.png'
+      icon: '/AnSite/images/icons-192.png',
+      badge: '/AnSite/images/icons-192.png'
     })
   );
 });
 
 self.addEventListener('notificationclick', event => {
   event.notification.close();
-  event.waitUntil(clients.openWindow('/11533/index.html'));
+  event.waitUntil(clients.openWindow('/AnSite/index.html'));
 });
