@@ -127,23 +127,25 @@ document.addEventListener('DOMContentLoaded', function() {
         }, { passive: false });
     }
 
-    if (window.innerWidth <= 768 && currentPage !== 'surprise.html') {
-        const nav = document.querySelector('header nav');
-        if (nav) {
-            const btn = document.createElement('button');
-            btn.textContent = '☰';
-            btn.style.cssText = 'margin-left:auto;background:none;border:1px solid #2e3643;color:#d4c5a0;border-radius:10px;font-size:22px;padding:6px 12px;cursor:pointer;';
-            nav.parentNode.insertBefore(btn, nav);
+    try {
+        if (window.innerWidth <= 768 && currentPage !== 'surprise.html') {
+            const nav = document.querySelector('header nav');
+            if (nav) {
+                const btn = document.createElement('button');
+                btn.textContent = '☰';
+                btn.style.cssText = 'margin-left:auto;background:none;border:1px solid #2e3643;color:#d4c5a0;border-radius:10px;font-size:22px;padding:6px 12px;cursor:pointer;';
+                nav.parentNode.insertBefore(btn, nav);
 
-            nav.style.display = 'none';
-            nav.style.flexDirection = 'column';
-            nav.style.width = '100%';
-            nav.style.gap = '10px';
-            nav.style.padding = '10px 0';
+                nav.style.display = 'none';
+                nav.style.flexDirection = 'column';
+                nav.style.width = '100%';
+                nav.style.gap = '10px';
+                nav.style.padding = '10px 0';
 
-            btn.addEventListener('click', function () {
-                nav.style.display = nav.style.display === 'none' ? 'flex' : 'none';
-            });
+                btn.addEventListener('click', function () {
+                    nav.style.display = nav.style.display === 'none' ? 'flex' : 'none';
+                });
+            }
         }
-    }
+    } catch (e) {}
 });
