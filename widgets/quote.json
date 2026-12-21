@@ -1,0 +1,8 @@
+{
+  "type": "AdaptiveCard",
+  "version": "1.0",
+  "body": [
+    { "type": "TextBlock", "text": "Цитата дня", "weight": "Bolder", "size": "Medium" },
+    { "type": "TextBlock", "text": "{{quote}}", "wrap": true }
+  ]
+}
