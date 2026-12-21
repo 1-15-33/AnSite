@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const pageOrder = [
         'index.html', 'about.html', 'quotes.html', 'memes.html',
         'creativity.html', 'achievements.html', 'music.html',
-        'gallery.html', 'surprise.html'
+        'surprise.html', 'gallery.html'
     ];
 
     const path = window.location.pathname;
