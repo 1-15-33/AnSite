@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Аня · Подарки</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <style>
+        .gifts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 20px; }
+        .gift-card { background: #141a22; border: 1px solid #2e3643; border-radius: 20px; padding: 22px 20px; display: flex; flex-direction: column; gap: 10px; transition: 0.3s; }
+        .gift-card:hover { transform: translateY(-4px); border-color: #d4c5a0; box-shadow: 0 14px 34px rgba(212,197,160,0.1); }
+        .gift-icon { font-size: 38px; }
+        .gift-title { font-size: 18px; font-weight: 600; color: #e8e6e3; }
+        .gift-desc { font-size: 14px; color: #b0b8c4; line-height: 1.6; flex: 1; }
+        .gift-link { display: inline-block; margin-top: 6px; padding: 10px 20px; border-radius: 40px; background: #d4c5a0; color: #0b0d10; font-weight: 600; font-size: 14px; text-align: center; transition: 0.25s; }
+        .gift-link:hover { background: #c2b28a; transform: scale(1.02); }
+        .empty-gifts { color: #6a7a90; text-align: center; padding: 40px 0; font-style: italic; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <div class="logo">Аня <span>·</span></div>
+            <nav>
+                <a href="../index.html">Главная</a>
+                <a href="about.html">Обо мне</a>
+                <a href="quotes.html">Цитаты</a>
+                <a href="memes.html">Мемы</a>
+                <a href="creativity.html">Творчество</a>
+                <a href="achievements.html">Достижения</a>
+                <a href="music.html">🎵 Музыка</a>
+                <a href="gallery.html">🎞 Галерея</a>
+                <a href="photos.html">🖼 Фото</a>
+                <a href="surprise.html">✦ Сюрприз</a>
+                <a href="updates.html">📰 Обновления</a>
+                <a href="gifts.html">🎁 Подарки</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">🎁 Подарки</h2>
+            <p style="color: #b0b8c4;">Ссылки на всякие штуки, сделанные для тебя.</p>
+
+            <div class="gifts-grid" id="giftsGrid"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Сделано с <span class="heart">❤</span> для <strong>Сосницкой Анны Андреевны</strong></p>
+            <p class="footer-year">проект · 2026</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const gifts = [
+            {
+                icon: '🎮',
+                title: 'Небесный Проход',
+                desc: 'Мини-игра: собирай искры, проходи сквозь ленты и обручи. Сомнения — просто облачка.',
+                url: 'surprise-games.html'
+            },
+            {
+                icon: '🎵',
+                title: 'Песни для Ани',
+                desc: 'Треки, сгенерированные специально для тебя.',
+                url: 'music.html'
+            },
+            {
+                icon: '🎞',
+                title: 'Анимированная галерея',
+                desc: 'Видео и анимированные кадры.',
+                url: 'gallery.html'
+            }
+        ];
+
+        const grid = document.getElementById('giftsGrid');
+
+        if (gifts.length === 0) {
+            grid.innerHTML = '<div class="empty-gifts">🎁 Подарки скоро появятся</div>';
+        } else {
+            gifts.forEach(g => {
+                const card = document.createElement('div');
+                card.className = 'gift-card';
+                card.innerHTML = `
+                    <div class="gift-icon">${g.icon}</div>
+                    <div class="gift-title">${g.title}</div>
+                    <div class="gift-desc">${g.desc}</div>
+                    <a class="gift-link" href="${g.url}" target="_blank">Открыть</a>
+                `;
+                grid.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
