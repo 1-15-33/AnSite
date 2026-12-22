@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Аня · Главная</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" href="images/favicon.png">
@@ -123,6 +123,138 @@
             margin-top: 10px;
             min-height: 24px;
         }
+
+        #gearBtn {
+            position: fixed;
+            right: 18px;
+            bottom: calc(18px + env(safe-area-inset-bottom));
+            z-index: 9000;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            border: 1px solid #2e3643;
+            background: rgba(20, 26, 34, 0.92);
+            color: #d4c5a0;
+            font-size: 24px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            transition: background 0.2s ease, transform 0.15s ease;
+            animation: none;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+        #gearBtn:active {
+            transform: scale(0.93);
+            background: rgba(30, 38, 48, 0.95);
+        }
+        #gearBtn svg {
+            display: block;
+            pointer-events: none;
+        }
+
+        #contactsOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11, 13, 16, 0.92);
+            z-index: 9500;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(12px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 16px;
+        }
+        #contactsOverlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #contactsBox {
+            max-width: 480px;
+            width: 100%;
+            max-height: calc(100dvh - 32px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 28px 24px;
+            background: #141a22;
+            border-radius: 28px;
+            border: 1px solid #2e3643;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+            text-align: left;
+            color: #b0b8c4;
+            font-size: 14px;
+            line-height: 1.65;
+            -webkit-user-select: text;
+            user-select: text;
+        }
+        #contactsBox h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            color: #d4c5a0;
+            font-size: 22px;
+            margin-bottom: 4px;
+            text-align: center;
+        }
+        #contactsBox .c-sub {
+            text-align: center;
+            color: #8a9aae;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+        #contactsBox .c-block {
+            background: #0b0d10;
+            border: 1px solid #1e232b;
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+        }
+        #contactsBox .c-block strong {
+            color: #d4c5a0;
+            display: block;
+            margin-bottom: 4px;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+        #contactsBox a {
+            color: #d4c5a0;
+            text-decoration: underline;
+            word-break: break-all;
+        }
+        #contactsBox .c-warn {
+            border-color: #5a2a30;
+            background: rgba(233, 69, 96, 0.08);
+        }
+        #contactsBox .c-warn strong {
+            color: #e94560;
+        }
+        #contactsBox .c-close {
+            display: block;
+            width: 100%;
+            margin-top: 14px;
+            padding: 13px;
+            border-radius: 60px;
+            border: 1px solid #2e3643;
+            background: transparent;
+            color: #8a9aae;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.25s;
+            touch-action: manipulation;
+        }
+        #contactsBox .c-close:hover {
+            border-color: #e94560;
+            color: #e94560;
+        }
     </style>
 </head>
 <body>
@@ -181,6 +313,54 @@
             </p>
         </div>
     </footer>
+
+    <button id="gearBtn" aria-label="Контакты разработчика" title="Контакты разработчика">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d4c5a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3.2"></circle>
+            <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.7 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.7a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.7a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.3 9c.16.63.72 1.09 1.37 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"></path>
+        </svg>
+    </button>
+
+    <div id="contactsOverlay">
+        <div id="contactsBox">
+            <h3>⚙️ Контакты разработчика</h3>
+            <div class="c-sub">// связь по вопросам сайта //</div>
+
+            <div class="c-block">
+                <strong>👤 Разработчик</strong>
+                Связь с разработчиком — через группу в MAX (ссылка ниже).
+            </div>
+
+            <div class="c-block">
+                <strong>💬 Группа в MAX — обсуждение этого сайта</strong>
+                <a href="https://max.ru/" target="_blank" rel="noopener">→ Открыть группу в MAX</a>
+            </div>
+
+            <div class="c-block">
+                <strong>📧 Почта для обращений</strong>
+                Если тебе что-то не нравится на сайте — напиши на
+                <a href="mailto:support_site@gmail.com">support_site@gmail.com</a>
+                и сообщи, что именно не устраивает.
+            </div>
+
+            <div class="c-block c-warn">
+                <strong>🚨 Писать при взломе</strong>
+                Если сайт взломали или кто-то получил несанкционированный доступ — срочно напиши на
+                <a href="mailto:support_site@gmail.com">support_site@gmail.com</a>.
+            </div>
+
+            <div class="c-block">
+                <strong>✉️ Сосницкой Анне Андреевне</strong>
+                Написать на почту
+                <a href="mailto:support_site@gmail.com">support_site@gmail.com</a>
+                и сообщить о том, что не устраивает.
+                <br><br>
+                Отвечаю не я, а Мила. О письме и его содержимом я не узнаю.
+            </div>
+
+            <button class="c-close" id="contactsClose">Закрыть</button>
+        </div>
+    </div>
 
     <script src="js/main.js"></script>
 
@@ -246,6 +426,26 @@
         });
 
         checkConsent();
+    </script>
+
+    <script>
+        const gearBtn = document.getElementById('gearBtn');
+        const contactsOverlay = document.getElementById('contactsOverlay');
+        const contactsClose = document.getElementById('contactsClose');
+
+        gearBtn.addEventListener('click', function() {
+            contactsOverlay.classList.add('open');
+        });
+
+        contactsClose.addEventListener('click', function() {
+            contactsOverlay.classList.remove('open');
+        });
+
+        contactsOverlay.addEventListener('click', function(e) {
+            if (e.target === contactsOverlay) {
+                contactsOverlay.classList.remove('open');
+            }
+        });
     </script>
 
     <script>
