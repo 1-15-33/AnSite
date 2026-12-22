@@ -21,6 +21,16 @@
         .gift-link { display: inline-block; margin-top: 6px; padding: 10px 20px; border-radius: 40px; background: #d4c5a0; color: #0b0d10; font-weight: 600; font-size: 14px; text-align: center; transition: 0.25s; }
         .gift-link:hover { background: #c2b28a; transform: scale(1.02); }
         .empty-gifts { color: #6a7a90; text-align: center; padding: 40px 0; font-style: italic; }
+        .easter-marquee { margin: 40px auto 10px; max-width: 700px; padding: 14px 0; border-top: 1px solid #2e3643; border-bottom: 1px solid #2e3643; overflow: hidden; white-space: nowrap; cursor: pointer; }
+        .easter-marquee span { display: inline-block; padding-left: 100%; color: #d4c5a0; font-size: 16px; animation: marquee 10s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+        .easter-marquee:hover span { animation-play-state: paused; }
+        .easter-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(6px); z-index: 99999; align-items: center; justify-content: center; padding: 20px; }
+        .easter-overlay.active { display: flex; }
+        .easter-box { background: #141a22; border: 1px solid #2e3643; border-radius: 24px; padding: 28px 24px; max-width: 360px; text-align: center; color: #e8e6e3; box-shadow: 0 30px 80px rgba(0,0,0,0.8); }
+        .easter-box h3 { color: #d4c5a0; font-weight: 400; margin-bottom: 10px; }
+        .easter-box p { color: #b0b8c4; font-size: 15px; line-height: 1.6; margin-bottom: 18px; }
+        .easter-btn { background: #d4c5a0; color: #0b0d10; border: none; border-radius: 40px; padding: 10px 26px; font-weight: 600; cursor: pointer; font-size: 15px; }
     </style>
 </head>
 <body>
@@ -28,20 +38,20 @@
     <header>
         <div class="container header-inner">
             <div class="logo">Аня <span>·</span></div>
-<nav>
-    <a href="../index.html">Главная</a>
-    <a href="about.html">Обо мне</a>
-    <a href="quotes.html">Цитаты</a>
-    <a href="memes.html">Мемы</a>
-    <a href="creativity.html">Творчество</a>
-    <a href="achievements.html">Достижения</a>
-    <a href="music.html">🎵 Музыка</a>
-    <a href="surprise.html">✦ Сюрприз</a>
-    <a href="gallery.html">🎞 Галерея</a>
-    <a href="updates.html">📰 Обновления</a>
-    <a href="photos.html">🖼 Фото</a>
-    <a href="gifts.html">🎁 Подарки</a>
-</nav>
+            <nav>
+                <a href="../index.html">Главная</a>
+                <a href="about.html">Обо мне</a>
+                <a href="quotes.html">Цитаты</a>
+                <a href="memes.html">Мемы</a>
+                <a href="creativity.html">Творчество</a>
+                <a href="achievements.html">Достижения</a>
+                <a href="music.html">🎵 Музыка</a>
+                <a href="surprise.html">✦ Сюрприз</a>
+                <a href="gallery.html">🎞 Галерея</a>
+                <a href="updates.html">📰 Обновления</a>
+                <a href="photos.html">🖼 Фото</a>
+                <a href="gifts.html">🎁 Подарки</a>
+            </nav>
         </div>
     </header>
 
@@ -51,6 +61,10 @@
             <p style="color: #b0b8c4;">Ссылки на всякие штуки, сделанные для тебя.</p>
 
             <div class="gifts-grid" id="giftsGrid"></div>
+
+            <div class="easter-marquee" id="easterMarquee">
+                <span>✦ Аня, прости за всё, но, может… снова станем друзьями? Нет — окей ✦</span>
+            </div>
         </div>
     </section>
 
@@ -60,6 +74,14 @@
             <p class="footer-year">проект · 2026</p>
         </div>
     </footer>
+
+    <div class="easter-overlay" id="easterOverlay">
+        <div class="easter-box">
+            <h3>✦</h3>
+            <p>Аня, это просто вопрос. Без давления. Как хочешь.</p>
+            <button class="easter-btn" id="easterClose">Окей</button>
+        </div>
+    </div>
 
     <script src="../js/main.js"></script>
     <script>
@@ -101,6 +123,16 @@
                 grid.appendChild(card);
             });
         }
+
+        document.getElementById('easterMarquee').addEventListener('click', function() {
+            document.getElementById('easterOverlay').classList.add('active');
+        });
+        document.getElementById('easterClose').addEventListener('click', function() {
+            document.getElementById('easterOverlay').classList.remove('active');
+        });
+        document.getElementById('easterOverlay').addEventListener('click', function(e) {
+            if (e.target === this) this.classList.remove('active');
+        });
     </script>
 </body>
 </html>
