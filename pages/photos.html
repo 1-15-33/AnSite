@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Аня · Фото</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <style>
+        .tabs { display: flex; gap: 10px; margin: 16px 0 24px; flex-wrap: wrap; }
+        .tab-btn { padding: 10px 22px; border-radius: 40px; border: 1px solid #2e3643; background: transparent; color: #b0b8c4; font-size: 15px; cursor: pointer; transition: 0.25s; font-family: 'Inter', sans-serif; }
+        .tab-btn.active { background: #d4c5a0; color: #0b0d10; border-color: #d4c5a0; font-weight: 600; }
+        .tab-btn:hover:not(.active) { border-color: #d4c5a0; color: #d4c5a0; }
+        .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+        .photo-item { border-radius: 18px; overflow: hidden; border: 1px solid #2e3643; cursor: pointer; transition: 0.3s; background: #141a22; aspect-ratio: 1 / 1; }
+        .photo-item:hover { transform: scale(1.02); border-color: #d4c5a0; box-shadow: 0 12px 30px rgba(212, 197, 160, 0.12); }
+        .photo-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .empty-message { color: #6a7a90; text-align: center; padding: 40px 0; font-style: italic; }
+        .lightbox-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.94); z-index: 9999; justify-content: center; align-items: center; padding: 30px; box-sizing: border-box; cursor: pointer; }
+        .lightbox-overlay.active { display: flex; }
+        .lightbox-overlay img { max-width: 92vw; max-height: 86vh; object-fit: contain; border-radius: 12px; box-shadow: 0 0 80px rgba(212,197,160,0.15); }
+        .lightbox-close { position: absolute; top: 20px; right: 28px; font-size: 38px; color: #d4c5a0; background: none; border: none; cursor: pointer; }
+        .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); font-size: 46px; color: #d4c5a0; background: none; border: none; cursor: pointer; padding: 16px 8px; }
+        .lightbox-nav.prev { left: 12px; }
+        .lightbox-nav.next { right: 12px; }
+        .lightbox-counter { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: #8a9aae; font-size: 14px; background: rgba(0,0,0,0.5); padding: 6px 18px; border-radius: 30px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <div class="logo">Аня <span>·</span></div>
+            <nav>
+                <a href="../index.html">Главная</a>
+                <a href="about.html">Обо мне</a>
+                <a href="quotes.html">Цитаты</a>
+                <a href="memes.html">Мемы</a>
+                <a href="creativity.html">Творчество</a>
+                <a href="achievements.html">Достижения</a>
+                <a href="music.html">🎵 Музыка</a>
+                <a href="gallery.html">🎞 Галерея</a>
+                <a href="photos.html">🖼 Фото</a>
+                <a href="surprise.html">✦ Сюрприз</a>
+                <a href="updates.html">📰 Обновления</a>
+                <a href="gifts.html">🎁 Подарки</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">🖼 Фото</h2>
+            <p style="color: #b0b8c4;">Обычные кадры и аниме-версии.</p>
+
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="real">📷 Обычные</button>
+                <button class="tab-btn" data-tab="anime">🎨 Аниме</button>
+            </div>
+
+            <div class="photo-grid" id="photoGrid"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Сделано с <span class="heart">❤</span> для <strong>Сосницкой Анны Андреевны</strong></p>
+            <p class="footer-year">проект · 2026</p>
+        </div>
+    </footer>
+
+    <div class="lightbox-overlay" id="lightboxOverlay">
+        <button class="lightbox-close" id="lightboxClose">✕</button>
+        <button class="lightbox-nav prev" id="lightboxPrev">‹</button>
+        <button class="lightbox-nav next" id="lightboxNext">›</button>
+        <img id="lightboxImage" src="" alt="Фото">
+        <div class="lightbox-counter" id="lightboxCounter">1 / 1</div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const photosReal = ['real1.jpg','real2.jpg','real3.jpg'];
+        const photosAnime = ['anime1.jpg','anime2.jpg','anime3.jpg'];
+
+        const grid = document.getElementById('photoGrid');
+        const overlay = document.getElementById('lightboxOverlay');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxCounter = document.getElementById('lightboxCounter');
+        const closeBtn = document.getElementById('lightboxClose');
+        const prevBtn = document.getElementById('lightboxPrev');
+        const nextBtn = document.getElementById('lightboxNext');
+
+        let currentList = photosReal;
+        let currentFolder = 'real';
+        let currentIndex = 0;
+
+        function renderPhotos(list, folder) {
+            currentList = list;
+            currentFolder = folder;
+            grid.innerHTML = '';
+            if (!list.length) {
+                grid.innerHTML = '<div class="empty-message">🖼 Здесь скоро появятся фото</div>';
+                return;
+            }
+            list.forEach((file, i) => {
+                const div = document.createElement('div');
+                div.className = 'photo-item';
+                div.innerHTML = `<img src="../images/photos/${folder}/${file}" alt="Фото Ани" loading="lazy" data-index="${i}">`;
+                grid.appendChild(div);
+            });
+        }
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const tab = this.dataset.tab;
+                if (tab === 'real') renderPhotos(photosReal, 'real');
+                else renderPhotos(photosAnime, 'anime');
+            });
+        });
+
+        grid.addEventListener('click', function(e) {
+            if (e.target.tagName === 'IMG') {
+                currentIndex = parseInt(e.target.dataset.index);
+                openLightbox();
+            }
+        });
+
+        function openLightbox() {
+            const img = currentList[currentIndex];
+            lightboxImage.src = `../images/photos/${currentFolder}/${img}`;
+            lightboxCounter.textContent = `${currentIndex + 1} / ${currentList.length}`;
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function changePhoto(dir) {
+            currentIndex = (currentIndex + dir + currentList.length) % currentList.length;
+            openLightbox();
+        }
+
+        closeBtn.addEventListener('click', closeLightbox);
+        overlay.addEventListener('click', function(e) { if (e.target === overlay) closeLightbox(); });
+        prevBtn.addEventListener('click', function(e) { e.stopPropagation(); changePhoto(-1); });
+        nextBtn.addEventListener('click', function(e) { e.stopPropagation(); changePhoto(1); });
+        document.addEventListener('keydown', function(e) {
+            if (!overlay.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') changePhoto(-1);
+            if (e.key === 'ArrowRight') changePhoto(1);
+        });
+
+        renderPhotos(photosReal, 'real');
+    </script>
+</body>
+</html>
