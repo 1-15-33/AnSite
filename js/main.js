@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     const pageOrder = [
-        'surprise.html'
+        'surprise.html','gallery.html'
     ];
 
     const path = window.location.pathname;
